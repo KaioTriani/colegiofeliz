@@ -79,7 +79,7 @@ São demonstrações só de front-end:
 - Os dados vêm de `src/data/area-aluno.ts`. As funções `obter*` no fim do arquivo são os pontos
   de integração: troque por chamadas à API do sistema escolar quando houver um.
 - A Rematrícula salva o progresso no navegador (localStorage), consulta o CEP no ViaCEP,
-  gera o PDF no próprio aparelho (jsPDF) e abre o WhatsApp com o protocolo. Nenhum arquivo enviado
+  gera o PDF no próprio aparelho (gerador próprio em `src/lib/pdf.ts`, sem bibliotecas) e abre o WhatsApp com o protocolo. Nenhum arquivo enviado
   sai do aparelho.
 
 ## Logo e fotos
