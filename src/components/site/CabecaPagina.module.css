@@ -1,0 +1,67 @@
+.cabeca {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(36px, 7vw, 90px)) 0 clamp(100px, 12vw, 170px);
+  background:
+    radial-gradient(70% 90% at 90% 10%, #164a9f 0%, transparent 60%),
+    var(--marinho);
+  color: #fff;
+  overflow: hidden;
+}
+.conteudo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.titulo {
+  font-size: var(--t-1);
+  max-width: 18ch;
+}
+.titulo :global(.palavra-mask) {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.texto {
+  max-width: 56ch;
+  font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.88);
+}
+.e1,
+.e2 {
+  position: absolute;
+  animation: brilho 3.6s ease-in-out infinite;
+}
+.e1 {
+  width: 34px;
+  right: 10%;
+  top: 34%;
+}
+.e2 {
+  width: 20px;
+  right: 24%;
+  top: 62%;
+  animation-delay: -1.8s;
+}
+.onda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(56px, 8vw, 110px);
+}
+.ondaC {
+  fill: var(--ciano);
+  animation: ondula 6s ease-in-out infinite alternate;
+}
+@keyframes brilho {
+  50% {
+    transform: scale(0.6) rotate(45deg);
+  }
+}
+@keyframes ondula {
+  to {
+    transform: translateX(-3%) scaleY(1.2);
+  }
+}

@@ -1,0 +1,196 @@
+.secao {
+  overflow: hidden;
+}
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.cabeca {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 620px;
+}
+.h2 {
+  font-size: var(--t-1);
+}
+.aviso {
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+}
+.selo {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: 50%;
+  background: var(--amarelo);
+  color: var(--marinho);
+  flex: none;
+}
+.seloGiro {
+  position: absolute;
+  inset: 0;
+  animation: gira 16s linear infinite;
+}
+.nota {
+  font-family: var(--font-campanha);
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 0.9;
+}
+.estrelas {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.carrossel {
+  display: grid;
+  gap: 18px;
+}
+.trilho {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) 30px;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  scrollbar-width: none;
+  cursor: grab;
+}
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+.pegando {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.cartao {
+  position: relative;
+  flex: none;
+  width: min(84vw, 380px);
+  scroll-snap-align: start;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 26px 24px 24px;
+  background: #fff;
+  border-radius: var(--raio-l);
+  border: 2.5px solid var(--marinho);
+  box-shadow: 8px 8px 0 var(--c);
+  rotate: var(--r);
+  transition: rotate 0.5s var(--mola);
+}
+.cartao:hover {
+  rotate: 0deg;
+}
+.aspas {
+  position: absolute;
+  right: 20px;
+  top: -6px;
+  font-family: Georgia, serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--c);
+}
+.estrelasCartao {
+  color: #e0a100;
+  letter-spacing: 3px;
+  font-size: 1.15rem;
+}
+.apagadas {
+  color: #d6d0c4;
+}
+.cartao blockquote {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+.autor > span:last-child {
+  display: grid;
+  line-height: 1.25;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+.autor strong {
+  color: var(--tinta);
+  font-size: 1rem;
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--marinho);
+  color: #fff;
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.seta {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2.5px solid var(--marinho);
+  background: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.4s var(--mola), background-color 0.2s;
+}
+.seta:hover:not(:disabled) {
+  background: var(--amarelo);
+  transform: scale(1.1);
+}
+.seta:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pontos {
+  display: flex;
+  gap: 6px;
+}
+.pontos span {
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: rgba(11, 45, 107, 0.25);
+  transition: width 0.4s var(--mola), background-color 0.3s;
+}
+.pontos .pontoAtivo {
+  width: 26px;
+  background: var(--marinho);
+}
+.rodape {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  font-weight: 700;
+}
+@keyframes gira {
+  to {
+    rotate: 360deg;
+  }
+}

@@ -1,0 +1,110 @@
+.galeria {
+  display: grid;
+  gap: 20px;
+}
+.trilho {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 30px 10vw 40px;
+  scrollbar-width: none;
+  cursor: grab;
+  perspective: 1200px;
+}
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+.pegando {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.item {
+  --d: 0;
+  flex: none;
+  width: min(80vw, 520px);
+  scroll-snap-align: center;
+  transform: rotateY(calc(var(--d) * -28deg)) scale(calc(1 - (var(--d) * var(--d)) * 0.12));
+  transition: transform 0.2s linear;
+  will-change: transform;
+}
+.figura {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.arte {
+  position: relative;
+  aspect-ratio: 400 / 260;
+  border-radius: var(--raio-l);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c) 18%, #fff);
+  border: 3px solid var(--marinho);
+  box-shadow: 0 10px 0 var(--c);
+}
+.arte img {
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+.cena {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #fff;
+}
+.figura figcaption {
+  display: grid;
+  gap: 2px;
+  padding-inline: 6px;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+.atual figcaption {
+  opacity: 1;
+}
+.figura strong {
+  font-family: var(--font-titulo);
+  font-size: 1.5rem;
+}
+.figura span {
+  color: var(--tinta-suave);
+}
+.controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.controles button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2.5px solid var(--marinho);
+  background: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.4s var(--mola), background-color 0.2s;
+}
+.controles button:hover:not(:disabled) {
+  background: var(--amarelo);
+  transform: scale(1.1);
+}
+.controles button:disabled {
+  opacity: 0.35;
+}
+.contador {
+  font-family: var(--font-campanha);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  min-width: 18ch;
+  text-align: center;
+}

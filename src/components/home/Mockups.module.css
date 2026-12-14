@@ -1,0 +1,261 @@
+.secao {
+  background:
+    radial-gradient(80% 60% at 70% 50%, #14479c 0%, transparent 70%),
+    var(--marinho);
+  color: #fff;
+  overflow: hidden;
+}
+.grade {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.texto {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.texto > p {
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 48ch;
+}
+.h2 {
+  font-size: var(--t-1);
+}
+.lista {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+}
+.lista li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.lista li::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--ciano);
+  rotate: 45deg;
+}
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.aviso {
+  font-size: 0.85rem;
+  color: var(--ciano-claro) !important;
+}
+.est1,
+.est2 {
+  position: absolute;
+  width: 30px;
+  animation: gira 8s linear infinite;
+}
+.est1 {
+  top: 12%;
+  right: 8%;
+}
+.est2 {
+  bottom: 14%;
+  left: 6%;
+  width: 20px;
+}
+
+/* ---------- cena ---------- */
+.cena {
+  position: relative;
+  height: 560px;
+  perspective: 1400px;
+}
+
+/* notebook */
+.notebook {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: min(560px, 92%);
+  translate: -62% 0;
+  perspective: 1600px;
+  display: none;
+}
+.tampa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.4;
+  background: #1c2433;
+  border-radius: 18px 18px 6px 6px;
+  padding: 14px;
+  transform-origin: 50% 100%;
+  transform: rotateX(-8deg);
+  box-shadow: inset 0 0 0 2px #2c3750;
+}
+.telaNote {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--creme);
+  position: relative;
+}
+.telaNote iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 820px;
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(0.41);
+  pointer-events: none;
+}
+.base {
+  width: 112%;
+  margin-left: -6%;
+  height: 18px;
+  background: linear-gradient(#cfd6e4, #9aa5bb);
+  border-radius: 2px 2px 16px 16px;
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* celular */
+.palcoCel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+.celular {
+  --w: 250px;
+  --h: 520px;
+  --d: 16px;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateY(-20deg) rotateX(8deg);
+}
+.frente,
+.costas {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.frente {
+  background: #0d1220;
+  padding: 11px;
+  transform: translateZ(calc(var(--d) / 2));
+  box-shadow: inset 0 0 0 2px #3a4560;
+}
+.costas {
+  background: linear-gradient(135deg, #2bb6e8, #1f63d6);
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  display: grid;
+  place-items: center;
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #fff;
+}
+.lateral {
+  position: absolute;
+  inset: 6px 0;
+  left: calc(var(--w) - var(--d) / 2);
+  width: var(--d);
+  background: #39445e;
+  border-radius: 8px;
+  transform: rotateY(90deg);
+}
+.lateral::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: calc(var(--w) * -1 + var(--d));
+  background: #2a3348;
+  border-radius: 8px;
+}
+.ilha {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  margin-left: -39px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 2;
+}
+.tela {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: var(--creme);
+}
+.tela iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 390px;
+  height: 852px;
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(0.585);
+}
+.sombra {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 220px;
+  height: 30px;
+  margin-left: -110px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  filter: blur(14px);
+}
+
+@media (hover: none) {
+  .tela iframe {
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .grade {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .cena {
+    height: 640px;
+  }
+  .notebook {
+    display: block;
+  }
+  .palcoCel {
+    left: 38%;
+  }
+  .celular {
+    --w: 270px;
+    --h: 560px;
+  }
+  .tela iframe {
+    transform: scale(0.637);
+    height: 845px;
+  }
+}
+
+@keyframes gira {
+  to {
+    rotate: 360deg;
+  }
+}
+.texto :global(.selo) {
+  color: var(--marinho);
+}

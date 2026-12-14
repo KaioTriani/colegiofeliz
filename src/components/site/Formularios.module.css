@@ -1,0 +1,220 @@
+.form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: var(--raio-l);
+  background: #fff;
+  border: 2.5px solid var(--marinho);
+  box-shadow: 10px 10px 0 var(--ciano);
+}
+.grade2 {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .grade2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.campo {
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #c9bfa9;
+  background: var(--creme);
+  color: var(--tinta);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.3s var(--mola);
+  width: 100%;
+}
+.campo textarea {
+  resize: vertical;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--marinho);
+  box-shadow: 0 0 0 4px rgba(43, 182, 232, 0.35);
+  transform: translateY(-1px);
+}
+.campo [aria-invalid='true'] {
+  border-color: var(--vermelho-texto);
+  animation: treme 0.4s;
+}
+.erro {
+  color: var(--vermelho-texto);
+  font-size: 0.88rem;
+}
+.turnos {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: end;
+}
+.turnos legend {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.chip {
+  position: relative;
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid var(--marinho);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.35s var(--mola);
+}
+.chip input:checked + span {
+  background: var(--marinho);
+  color: #fff;
+  transform: scale(1.05);
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--ciano);
+  outline-offset: 2px;
+}
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+}
+.check input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--marinho);
+  flex: none;
+}
+.enviar {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.nota {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+.ok {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #e3f6e8;
+  color: var(--verde-texto);
+  font-weight: 800;
+}
+
+/* simulador */
+.simulador {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4vw, 38px);
+  border-radius: var(--raio-l);
+  background: var(--marinho);
+  color: #fff;
+}
+.simulador .campo input {
+  background: #fff;
+}
+.simTopo h3 {
+  font-size: var(--t-2);
+}
+.simTopo p {
+  color: rgba(255, 255, 255, 0.85);
+}
+.resultado {
+  min-height: 140px;
+  display: grid;
+}
+.vazio {
+  display: grid;
+  place-items: center;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border-radius: var(--raio-m);
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 700;
+}
+.cartaoTurma {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 22px;
+  border-radius: var(--raio-m);
+  background: #fff;
+  color: var(--tinta);
+  animation: estoura 0.6s var(--mola);
+}
+.cartaoTurma strong {
+  font-size: clamp(2.6rem, 2rem + 3vw, 3.8rem);
+  color: var(--marinho);
+}
+.rotuloTurma {
+  font-family: var(--font-campanha);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  color: var(--vermelho-texto);
+}
+.valores {
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+}
+.estTurma {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 34px;
+  animation: gira 4s linear infinite;
+}
+@keyframes estoura {
+  from {
+    transform: scale(0.85) rotate(-2deg);
+    opacity: 0;
+  }
+}
+@keyframes treme {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+@keyframes gira {
+  to {
+    rotate: 360deg;
+  }
+}

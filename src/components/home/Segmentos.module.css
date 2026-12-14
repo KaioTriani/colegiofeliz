@@ -1,0 +1,158 @@
+.secao {
+  background: var(--marinho);
+  color: #fff;
+  overflow: hidden;
+}
+.cabeca {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.h2 {
+  font-size: var(--t-1);
+  max-width: 16ch;
+}
+.dica {
+  color: var(--ciano-claro);
+  font-weight: 700;
+}
+.lista {
+  list-style: none;
+  display: grid;
+  gap: 22px;
+  perspective: 1400px;
+}
+.item {
+  min-height: 430px;
+}
+.carta {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--mola);
+}
+.virado {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .carta:not(.virado):hover {
+    transform: rotateY(-8deg) rotateX(4deg) translateY(-6px);
+  }
+}
+.frente,
+.verso {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--raio-l);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 24px;
+}
+.frente {
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 10px 0 var(--c);
+}
+.verso {
+  background: var(--c);
+  color: #fff;
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  box-shadow: 0 10px 0 var(--marinho-900);
+}
+.item:nth-child(3) .verso {
+  background: var(--verde-texto);
+}
+.item:nth-child(2) .verso {
+  background: var(--azul);
+}
+.arte {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--raio-m);
+  background: color-mix(in srgb, var(--c) 14%, #fff);
+  margin-bottom: 18px;
+  overflow: hidden;
+  position: relative;
+}
+.svg {
+  width: 82%;
+  height: 82%;
+}
+.movel {
+  transform: scale(0.82);
+  margin-top: 10px;
+}
+.nome {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+}
+.faixa {
+  font-weight: 800;
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+  margin: 6px 0 10px;
+}
+.chamada {
+  font-size: 1.05rem;
+}
+.virar {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--marinho);
+  color: #fff;
+  font-size: 1.3rem;
+  transition: transform 0.6s var(--mola);
+}
+.carta:hover .virar {
+  transform: rotate(180deg);
+}
+.nomeVerso {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 2.2rem;
+}
+.listaVerso {
+  display: grid;
+  gap: 12px;
+}
+.listaVerso span {
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  font-weight: 800;
+}
+.versoLink {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 900px) {
+  .lista {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+  .item:nth-child(2) {
+    translate: 0 36px;
+  }
+}

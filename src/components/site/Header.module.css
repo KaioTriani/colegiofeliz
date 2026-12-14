@@ -1,0 +1,225 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 120;
+  color: #fff;
+  transition:
+    background-color 0.35s,
+    box-shadow 0.35s;
+}
+.rolou {
+  background: rgba(7, 29, 71, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.barra {
+  height: var(--header-h);
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.logo {
+  display: block;
+  flex: none;
+  border-radius: 12px;
+  transition: transform 0.4s var(--mola);
+}
+.logo:hover {
+  transform: rotate(-3deg) scale(1.04);
+}
+.logoSvg {
+  width: 150px;
+  height: auto;
+}
+
+.nav {
+  display: none;
+  margin-inline: auto;
+}
+.nav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.link[aria-current='page'] {
+  color: var(--amarelo);
+}
+.link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--amarelo);
+}
+
+.acoes {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.area {
+  display: none;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--marinho);
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--marinho-900);
+  transition: transform 0.4s var(--mola);
+}
+.area:hover {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+.menuBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.hamb {
+  display: grid;
+  gap: 5px;
+  width: 22px;
+}
+.hamb i {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: #fff;
+  transition: transform 0.4s var(--mola), opacity 0.2s;
+}
+.hamb i:nth-child(2) {
+  width: 70%;
+}
+.aberto .hamb i:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.aberto .hamb i:nth-child(2) {
+  opacity: 0;
+}
+.aberto .hamb i:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.painel {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  background: var(--marinho);
+  padding: 20px var(--gutter) calc(var(--barra-h) + 30px);
+  overflow-y: auto;
+  clip-path: circle(0% at 100% 0%);
+  animation: abre 0.55s var(--suave) forwards;
+}
+.painel[hidden] {
+  display: none;
+}
+.painel ul {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+.painel li {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: item 0.5s var(--mola) forwards;
+  animation-delay: calc(0.12s + var(--i) * 0.05s);
+}
+.painel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  font-size: 1.9rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.painel a[aria-current='page'] {
+  color: var(--amarelo);
+}
+.estrelaMenu {
+  width: 18px;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.4s var(--mola);
+}
+.painel a[aria-current='page'] .estrelaMenu {
+  opacity: 1;
+}
+.whatsMenu {
+  margin-top: 24px;
+  justify-content: center !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: #157a3f;
+  font-size: 1.1rem !important;
+  min-height: 54px;
+}
+
+@keyframes abre {
+  to {
+    clip-path: circle(150% at 100% 0%);
+  }
+}
+@keyframes item {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .nav {
+    display: block;
+  }
+  .area {
+    display: inline-flex;
+  }
+  .menuBtn,
+  .painel {
+    display: none !important;
+  }
+  .logoSvg {
+    width: 170px;
+  }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .area {
+    display: inline-flex;
+  }
+}

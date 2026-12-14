@@ -1,0 +1,199 @@
+.secao {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + 12px) 0 calc(var(--barra-h) + 16px);
+  background: var(--creme-2);
+  overflow: hidden;
+}
+.grade {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+.esquerda {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'selo relogio'
+    'titulo relogio'
+    'sub sub';
+  gap: 8px 14px;
+  align-items: center;
+  justify-items: start;
+}
+.esquerda > :global(.selo) {
+  grid-area: selo;
+}
+.h2 {
+  grid-area: titulo;
+  font-size: clamp(1.8rem, 1.2rem + 3vw, 4rem);
+}
+.sub {
+  grid-area: sub;
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+.relogioCaixa {
+  grid-area: relogio;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.relogio {
+  width: clamp(96px, 26vw, 300px);
+  filter: drop-shadow(0 8px 0 var(--marinho));
+}
+.hora {
+  font-size: clamp(1.4rem, 1rem + 2vw, 2.8rem);
+  color: var(--vermelho-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.direita {
+  position: relative;
+  padding-left: 22px;
+}
+.trilho {
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 6px;
+  border-radius: 6px;
+  background: rgba(11, 45, 107, 0.12);
+  overflow: hidden;
+}
+.barra {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(var(--ciano), var(--marinho));
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.lista {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  opacity: 0.86;
+  transition:
+    opacity 0.35s,
+    background-color 0.35s,
+    transform 0.5s var(--mola),
+    padding 0.4s var(--suave);
+}
+.passado {
+  opacity: 0.94;
+}
+.ativo {
+  opacity: 1;
+  background: #fff;
+  transform: scale(1.02);
+  padding: 12px 14px;
+  box-shadow: 0 6px 0 var(--amarelo);
+}
+.icone {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--marinho);
+  transition: background-color 0.3s, transform 0.5s var(--mola);
+}
+.icone svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ativo .icone {
+  background: var(--vermelho);
+  transform: rotate(-8deg) scale(1.15);
+  animation: pulinho 1.2s var(--mola) infinite;
+}
+.texto {
+  display: grid;
+  line-height: 1.25;
+}
+.horaItem {
+  font-family: var(--font-campanha);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--vermelho-texto);
+}
+.texto strong {
+  font-family: var(--font-titulo);
+  font-size: 1.15rem;
+}
+.desc {
+  display: none;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+.ativo .desc {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .esquerda {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'selo' 'titulo' 'sub' 'relogio';
+    gap: 16px;
+  }
+  .relogioCaixa {
+    justify-self: start;
+    margin-top: 10px;
+  }
+  .item {
+    padding: 10px 14px;
+  }
+  .ativo {
+    padding: 16px 18px;
+  }
+  .icone {
+    width: 48px;
+    height: 48px;
+  }
+  .desc {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s var(--suave);
+  }
+  .ativo .desc {
+    max-height: 60px;
+  }
+}
+@media (max-height: 640px) and (max-width: 899px) {
+  .item {
+    padding: 3px 8px;
+  }
+  .icone {
+    width: 32px;
+    height: 32px;
+  }
+}
+@keyframes pulinho {
+  50% {
+    transform: rotate(6deg) scale(1.2);
+  }
+}

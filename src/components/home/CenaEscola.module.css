@@ -1,0 +1,224 @@
+.secao {
+  overflow: hidden;
+}
+.grade {
+  display: grid;
+  gap: 40px;
+}
+
+/* parede com cartaz */
+.parede {
+  position: relative;
+  border-radius: var(--raio-l);
+  padding: 50px 24px 26px;
+  background: #f2e2c4;
+  perspective: 900px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  overflow: hidden;
+}
+.tijolos {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#e6d2ad 2px, transparent 2px), linear-gradient(90deg, #e6d2ad 2px, transparent 2px);
+  background-size: 60px 30px;
+  opacity: 0.7;
+}
+.parede::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: #1d7a33;
+  opacity: 0.12;
+}
+.poster {
+  position: relative;
+  z-index: 1;
+  width: min(300px, 80%);
+  aspect-ratio: 3 / 4.2;
+  transform: rotate(-2deg);
+  transition: transform 0.5s var(--suave);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 20px rgba(60, 40, 10, 0.3));
+}
+.posterConteudo {
+  position: absolute;
+  inset: 0;
+  background: var(--marinho);
+  color: #fff;
+  padding: 26px 22px;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.fitaA,
+.fitaB {
+  position: absolute;
+  z-index: 2;
+  width: 80px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.65);
+  top: -10px;
+}
+.fitaA {
+  left: -18px;
+  rotate: -35deg;
+}
+.fitaB {
+  right: -18px;
+  rotate: 35deg;
+}
+.pTitulo {
+  font-size: 2.6rem;
+}
+.pTitulo span {
+  color: var(--amarelo);
+}
+.pAno {
+  font-size: 4.6rem;
+  color: var(--ciano);
+}
+.pDesc {
+  font-weight: 800;
+  font-size: 0.95rem;
+  max-width: 14ch;
+}
+.pOnda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 26%;
+}
+.pLogo {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 74px;
+}
+.pEst1,
+.pEst2 {
+  position: absolute;
+  width: 22px;
+}
+.pEst1 {
+  right: 22px;
+  top: 26px;
+}
+.pEst2 {
+  right: 56px;
+  top: 58px;
+  width: 12px;
+}
+.legenda {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+/* fardamento */
+.fardamento {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  padding: 30px 20px 26px;
+  border-radius: var(--raio-l);
+  background: linear-gradient(#dff4fc, #fff);
+}
+.arara {
+  position: absolute;
+  top: 30px;
+  left: 10%;
+  right: 10%;
+  height: 8px;
+  border-radius: 8px;
+  background: #8b98ad;
+}
+.roupaCaixa {
+  position: relative;
+  width: min(280px, 80%);
+  perspective: 900px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.roupaCaixa:active {
+  cursor: grabbing;
+}
+.cabide {
+  width: 56%;
+  margin: -4px auto -10px;
+  position: relative;
+  z-index: 2;
+}
+.roupa {
+  position: relative;
+  aspect-ratio: 300 / 320;
+  transform-style: preserve-3d;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.verso {
+  transform: rotateY(180deg);
+}
+.camisaSvg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 14px rgba(11, 45, 107, 0.22));
+}
+.brasao {
+  position: absolute;
+  width: 15%;
+  left: 59%;
+  top: 30%;
+}
+.fardTexto {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+}
+.fardTexto h3 {
+  font-size: var(--t-2);
+}
+.fardTexto p {
+  color: var(--tinta-suave);
+  max-width: 36ch;
+}
+.botoesGiro {
+  display: flex;
+  gap: 8px;
+}
+.botoesGiro button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid var(--marinho);
+  background: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.4s var(--mola), background-color 0.2s;
+}
+.botoesGiro button:hover {
+  background: var(--amarelo);
+  transform: translateY(-2px);
+}
+@media (min-width: 900px) {
+  .grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}

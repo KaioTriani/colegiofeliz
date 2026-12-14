@@ -1,0 +1,75 @@
+.botao {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--barra-h) + env(safe-area-inset-bottom) + 16px);
+  z-index: 105;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #157a3f;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(10, 60, 30, 0.35);
+  transition: transform 0.45s var(--mola);
+  animation: chega 0.7s 2.6s var(--mola) both;
+}
+.botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #157a3f;
+  animation: pulso 2.4s 3.4s infinite;
+}
+.botao:hover {
+  transform: scale(1.1) rotate(-8deg);
+}
+.botao:active {
+  transform: scale(0.9);
+}
+.balao {
+  position: absolute;
+  right: calc(100% + 10px);
+  white-space: nowrap;
+  background: #fff;
+  color: var(--marinho);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(11, 45, 107, 0.15);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: 0.3s var(--suave);
+  pointer-events: none;
+}
+.botao:hover .balao,
+.botao:focus-visible .balao {
+  opacity: 1;
+  transform: none;
+}
+@keyframes chega {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+@keyframes pulso {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@media (min-width: 900px) {
+  .botao {
+    right: 28px;
+    bottom: 28px;
+    width: 64px;
+    height: 64px;
+  }
+}
