@@ -2,4 +2,4 @@
 :HL["/_next/static/css/6b7d865e2b5cca45.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"area-do-aluno","h":96,"c":"$Q2"}]]
-0:{"b":"Imp6t8n8L672w5cvdDt06","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bh0zwwZ7_z6a-PlqIrAQ7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -2,7 +2,7 @@
 //
 // Por que assim: o servidor de build da Hostinger tem GLIBC antiga, o compilador do Next
 // roda lá na versão WASM e o processo é interrompido por falta de recurso. Então o site é
-// compilado no computador (`npm run build:site`), a pasta `out/` vai para o GitHub e a
+// compilado no computador (`npm run gerar`), a pasta `out/` vai para o GitHub e a
 // Hostinger só instala e serve os arquivos com `server.mjs`, sem compilar nada.
 
 /** @type {import('next').NextConfig} */

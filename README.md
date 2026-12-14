@@ -15,7 +15,7 @@ npm run dev        # http://localhost:3120
 Versão de produção local:
 
 ```bash
-npm run build:site # gera o site estático em out/ (next build --webpack)
+npm run gerar # gera o site estático em out/ (next build --webpack)
 npm run start      # serve out/ com server.mjs em http://localhost:3000
 ```
 
@@ -34,7 +34,7 @@ Fluxo de cada atualização:
 
 ```bash
 npm run typecheck
-npm run build:site
+npm run gerar
 git add -A
 git commit -m "Atualiza o site"
 git push
@@ -50,9 +50,9 @@ Cada push na `main` gera um deploy novo. Configuração no hPanel (site Node.js)
 Variáveis entram no build feito no computador:
 
 - `NEXT_PUBLIC_SITE_URL` fica em `.env.production` (endereço público, sem segredo). Ao trocar de
-  domínio, altere ali e rode `npm run build:site` de novo.
+  domínio, altere ali e rode `npm run gerar` de novo.
 - `GOOGLE_PLACES_API_KEY` e `GOOGLE_PLACE_ID` (avaliações do Google): coloque em `.env.local`
-  (fora do Git) antes do `build:site`. As avaliações ficam gravadas no HTML; gere de novo para
+  (fora do Git) antes do `npm run gerar`. As avaliações ficam gravadas no HTML; gere de novo para
   atualizar.
 
 ## Onde editar o conteúdo

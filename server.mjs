@@ -1,5 +1,5 @@
 // Servidor de produção do site do Colégio Feliz (Hostinger, Node.js).
-// Serve a pasta `out/`, gerada por `npm run build:site`, sem nenhuma dependência.
+// Serve a pasta `out/`, gerada por `npm run gerar`, sem nenhuma dependência.
 import { createServer } from 'node:http'
 import { createReadStream } from 'node:fs'
 import { stat, readFile } from 'node:fs/promises'
@@ -127,6 +127,6 @@ const servidor = createServer(async (req, res) => {
 readFile(join(raiz, 'index.html'))
   .then(() => servidor.listen(porta, () => console.log(`Colégio Feliz no ar na porta ${porta}`)))
   .catch(() => {
-    console.error('Pasta out/ não encontrada. Rode "npm run build:site" e envie a pasta out/ para o GitHub.')
+    console.error('Pasta out/ não encontrada. Rode "npm run gerar" e envie a pasta out/ para o GitHub.')
     process.exit(1)
   })
