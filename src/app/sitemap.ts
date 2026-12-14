@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { escola } from '@/content/escola'
 
+export const dynamic = 'force-static'
+
 const rotas = ['', '/sobre', '/ensino', '/estrutura', '/matriculas', '/localizacao', '/contato']
 
 export default function sitemap(): MetadataRoute.Sitemap {

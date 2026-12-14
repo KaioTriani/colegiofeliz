@@ -15,28 +15,45 @@ npm run dev        # http://localhost:3120
 Versão de produção local:
 
 ```bash
-npm run build      # usa "next build --webpack"
-npm run start      # http://localhost:3000
+npm run build:site # gera o site estático em out/ (next build --webpack)
+npm run start      # serve out/ com server.mjs em http://localhost:3000
 ```
 
 Checagem de tipos: `npm run typecheck`.
 
 ## Publicar na Hostinger (Node.js)
 
-1. Suba o projeto para um repositório no GitHub (sem a pasta `node_modules` e sem `.next`).
-2. No hPanel: Sites > Adicionar site > Node.js e conecte o repositório.
-3. Configuração:
-   - Versão do Node: 20 ou 22
-   - Comando de build: `npm run build`
-   - Comando de início: `npm run start`
-   - Diretório: raiz do projeto
-4. Variáveis de ambiente (opcionais), copiadas de `.env.example`:
-   - `NEXT_PUBLIC_SITE_URL`: endereço final do site (usado no SEO, sitemap e Open Graph)
-   - `GOOGLE_PLACES_API_KEY` e `GOOGLE_PLACE_ID`: liga as avaliações reais do Google
-5. Cada push na branch principal gera um novo deploy.
+O servidor de build da Hostinger tem GLIBC antiga: o compilador do Next roda lá em modo
+WASM e o build é interrompido por falta de recurso. Por isso **o site é compilado no
+computador** e a pasta `out/` vai junto para o GitHub. Na Hostinger nada é compilado:
 
-O projeto já está preparado para o servidor da Hostinger: `next.config.mjs`, build com webpack,
-`images.unoptimized: true` e nenhuma dependência nativa (sem sharp, sem Rapier WASM).
+- `npm run build` só confere se `out/` está no repositório (`scripts/build-hostinger.mjs`)
+- `npm run start` serve `out/` com `server.mjs` (Node puro, sem dependências)
+
+Fluxo de cada atualização:
+
+```bash
+npm run typecheck
+npm run build:site
+git add -A
+git commit -m "Atualiza o site"
+git push
+```
+
+Cada push na `main` gera um deploy novo. Configuração no hPanel (site Node.js):
+
+- Versão do Node: 20 ou 22
+- Comando de build: `npm run build`
+- Comando de início: `npm run start`
+- Diretório raiz: `./`
+
+Variáveis entram no build feito no computador:
+
+- `NEXT_PUBLIC_SITE_URL` fica em `.env.production` (endereço público, sem segredo). Ao trocar de
+  domínio, altere ali e rode `npm run build:site` de novo.
+- `GOOGLE_PLACES_API_KEY` e `GOOGLE_PLACE_ID` (avaliações do Google): coloque em `.env.local`
+  (fora do Git) antes do `build:site`. As avaliações ficam gravadas no HTML; gere de novo para
+  atualizar.
 
 ## Onde editar o conteúdo
 

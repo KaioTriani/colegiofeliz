@@ -1,0 +1,7 @@
+:HL["/_next/static/css/26e151bd652ebf3c.css","style"]
+:HL["/_next/static/css/6b7d865e2b5cca45.css","style"]
+:HL["/_next/static/css/78a520066ca51b95.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"secao","t":"d","k":"tarefas","s":["rematricula"]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"area-do-aluno","h":96,"c":"$Q2"}]]
+0:{"b":"Imp6t8n8L672w5cvdDt06","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

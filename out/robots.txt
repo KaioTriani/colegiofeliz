@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /area-do-aluno
+Disallow: /preview-checklist
+
+Sitemap: https://reliable-gold-mallard-49.hostingersite.com/sitemap.xml

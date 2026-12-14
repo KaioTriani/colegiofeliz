@@ -1,0 +1,4 @@
+Coloque aqui o logo oficial do Colégio Feliz em alta resolução, de preferência:
+  logo-oficial.svg  (vetor)  ou  logo-oficial.png (fundo transparente, 2000 px)
+Enquanto o arquivo não chega, o site usa o logo redesenhado em SVG:
+  src/components/marca/Logo.tsx
